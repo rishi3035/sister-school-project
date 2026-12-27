@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 • AI-Powered Chatbot — Class IX AI Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to chatbot</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="back-link" href="../index.html">&larr; All Projects</a>
+      <span class="masthead-title">02 • AI-Powered Chatbot</span>
+      <button type="button" class="pill-toggle" id="motionToggle" aria-pressed="false">Pause motion</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="eyebrow">
+        <span class="beacon" aria-hidden="true"></span>
+        Simulated Local Chatbot • TF-IDF + Cosine Similarity Intent Matcher
+      </div>
+      <h1>StudyBuddy AI Chatbot</h1>
+      <p class="lead">
+        Ask questions to a small, offline Class IX chatbot trained on labelled examples.
+        Unlike cloud LLMs, it uses <strong>TF-IDF word weights</strong> and <strong>Cosine Similarity</strong>,
+        shows you its exact confidence score, and gives an honest fallback when it doesn't know.
+      </p>
+      <div class="sim-banner" role="note">
+        <strong>Simulated Local AI:</strong> Runs 100% in your browser with no external APIs, accounts, or internet.
+        It can only answer topics in its labelled training set.
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace-grid" aria-label="Chatbot workspace">
+      <!-- Left: iPad-style Chat Bezel -->
+      <div class="bezel-frame">
+        <div class="bezel-top">
+          <span class="bezel-cam" aria-hidden="true"></span>
+          <span>StudyBuddy Local Matcher</span>
+          <span class="bezel-tag">Offline TF-IDF</span>
+        </div>
+        <div class="chat-surface">
+          <div id="chatLog" class="chat-log" role="log" aria-live="polite" aria-label="Chat messages"></div>
+
+          <div class="prompt-chips" role="group" aria-label="Sample questions">
+            <button type="button" class="chip-btn" data-q="What is photosynthesis?">What is photosynthesis?</button>
+            <button type="button" class="chip-btn" data-q="Explain energy formula E = P x t">Energy formula?</button>
+            <button type="button" class="chip-btn" data-q="What is Pythagoras theorem?">Pythagoras theorem?</button>
+            <button type="button" class="chip-btn" data-q="Give me study tips for exams">Exam study tips</button>
+            <button type="button" class="chip-btn" data-q="Who won the 2026 World Cup?">Test unknown question</button>
+          </div>
+
+          <form id="chatForm" class="chat-input-row">
+            <label class="sr-only" for="chatInput">Ask a question</label>
+            <input id="chatInput" type="text" placeholder="Ask a Class IX question…" autocomplete="off" required />
+            <button type="submit" class="send-btn" aria-label="Send message">Send</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Inspect AI Brain & Train -->
+      <div class="inspector-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Inspect AI Brain (Last Message)</h2>
+            <span class="conf-pill" id="confPill" aria-live="polite">Ready</span>
+          </div>
+          <div id="brainDetails" class="brain-details" aria-live="polite">
+            <p class="muted">Send a message or click a sample chip to inspect how TF-IDF cosine similarity scored your question.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Teach a New Labelled Example</h2>
+            <span class="count-pill" id="exampleCount">18 examples</span>
+          </div>
+          <form id="trainForm" class="train-form">
+            <div class="field">
+              <label for="newPhrase">Example Student Question</label>
+              <input id="newPhrase" type="text" placeholder="e.g., What is Newton's second law?" required />
+            </div>
+            <div class="field">
+              <label for="newReply">Labelled Bot Answer</label>
+              <textarea id="newReply" rows="2" placeholder="e.g., Newton's second law states F = m × a (Force equals mass times acceleration)." required></textarea>
+            </div>
+            <button type="submit" class="btn-dark">Add &amp; Retrain Local Model</button>
+            <p id="trainStatus" class="train-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-section" aria-labelledby="edu-heading">
+      <div class="section-head">
+        <p class="kicker">Student Guide</p>
+        <h2 id="edu-heading">How It Works, Applications &amp; Limitations</h2>
+      </div>
+      <div class="edu-grid">
+        <article class="edu-card">
+          <h3>How the AI Works</h3>
+          <p>
+            Every training question is split into words. Common filler words ("is", "the", "a") are removed,
+            and rare meaningful words get higher <strong>TF-IDF weights</strong>. When you type a question,
+            the bot converts it into a number vector and computes <strong>Cosine Similarity</strong> against all labelled examples.
+          </p>
+        </article>
+        <article class="edu-card">
+          <h3>Real-World Applications</h3>
+          <ul>
+            <li>School FAQ desks (timetables, syllabus, lab rules)</li>
+            <li>Customer support routing before human handoff</li>
+            <li>Offline study flashcards &amp; revision assistants</li>
+          </ul>
+        </article>
+        <article class="edu-card">
+          <h3>What It Can &amp; Cannot Do</h3>
+          <p><strong>Can:</strong> Match phrased questions to known topics, show exact confidence scores, and learn new labelled examples locally.</p>
+          <p><strong>Cannot:</strong> Generate original essays, browse the web, solve arbitrary math word problems, or understand topics outside its training examples.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../index.html">&larr; Back to Class IX AI Projects</a>
+      <span>Simulated local intent matcher • Honest fallback below 25% confidence</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

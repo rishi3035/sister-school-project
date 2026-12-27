@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 • Smart Energy Management — Class IX AI Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to simulator</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="back-link" href="../index.html">&larr; All Projects</a>
+      <span class="masthead-title">01 • Smart Energy Management</span>
+      <button type="button" class="pill-toggle" id="motionToggle" aria-pressed="false">Pause motion</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="eyebrow">
+        <span class="beacon" aria-hidden="true"></span>
+        Simulated Energy Lab • k-NN (k = 3) + Linear Savings Estimator
+      </div>
+      <h1>Smart Energy Management</h1>
+      <p class="lead">
+        Configure simulated room appliances, compute exact electrical energy using
+        <code>E = P &times; t</code> in <strong>Wh</strong> and <strong>kWh</strong>, and see how a
+        3-Nearest Neighbors model trained on 12 labelled examples classifies usage and explains potential savings.
+      </p>
+      <div class="sim-banner" role="note">
+        <strong>Simulated Data Only:</strong> Power ratings (W) and daily hours (h) are simulated inputs.
+        This app does not read real smart meters or control home electrical circuits.
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace-grid" aria-label="Energy simulator">
+      <!-- Left: Controls -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>1. Simulated Room Appliances</h2>
+          <div class="preset-row" role="group" aria-label="Load simulated presets">
+            <button type="button" class="chip-btn" data-preset="efficient">Balanced Study</button>
+            <button type="button" class="chip-btn" data-preset="moderate">Normal Family</button>
+            <button type="button" class="chip-btn" data-preset="high">Summer Peak Waste</button>
+          </div>
+        </div>
+
+        <div id="applianceList" class="appliance-list"></div>
+
+        <div class="tariff-row">
+          <label for="tariffInput">Simulated Electricity Rate (₹ / kWh):</label>
+          <input id="tariffInput" type="number" min="1" max="25" step="0.5" value="7" />
+        </div>
+      </div>
+
+      <!-- Right: Outputs & AI Explanation -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>2. Physics Calculation &amp; AI Classification</h2>
+          <span class="status-pill" id="aiBadge" aria-live="polite">Simulated Prediction</span>
+        </div>
+
+        <!-- Animated SVG Power Meter -->
+        <div class="meter-box" aria-hidden="true">
+          <svg viewBox="0 0 340 76" width="100%" height="76">
+            <rect x="6" y="24" width="328" height="16" rx="8" fill="#ececee"/>
+            <rect id="meterFill" x="6" y="24" width="120" height="16" rx="8" fill="#f66b11"/>
+            <path class="flow-line" d="M10 58 H330" stroke="#e4e5e8" stroke-width="3" stroke-linecap="round"/>
+            <path id="flowPulse" class="flow-pulse" d="M10 58 H330" stroke="#f66b11" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round"/>
+            <text x="8" y="16" font-size="11" fill="#51535a" font-weight="600">Simulated Daily Load Gauge (0 – 25 kWh/day)</text>
+          </svg>
+        </div>
+
+        <div class="kpi-grid" aria-live="polite">
+          <div class="kpi-card">
+            <span class="kpi-label">Daily Energy (Wh)</span>
+            <strong class="kpi-value" id="totalWh">0 Wh</strong>
+            <span class="kpi-sub">Sum of P &times; t</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Daily Energy (kWh)</span>
+            <strong class="kpi-value" id="totalKwh">0.000 kWh</strong>
+            <span class="kpi-sub">Wh &divide; 1,000</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">30-Day Estimate</span>
+            <strong class="kpi-value" id="monthlyCost">₹0</strong>
+            <span class="kpi-sub" id="monthlyKwh">0.0 kWh / month</span>
+          </div>
+        </div>
+
+        <div class="formula-box" id="formulaBreakdown" aria-live="polite"></div>
+
+        <div class="ai-box" aria-live="polite">
+          <div class="ai-head">
+            <h3>AI Usage Diagnosis (Simulated)</h3>
+            <span class="class-tag" id="classTag">—</span>
+          </div>
+          <p id="aiSummary" class="ai-summary"></p>
+          <div class="savings-box" id="savingsBox"></div>
+          <h4>3 Nearest Labelled Training Examples</h4>
+          <ul id="neighborList" class="neighbor-list"></ul>
+        </div>
+
+        <div class="bars-box">
+          <h4>Energy Share by Appliance (kWh/day)</h4>
+          <div id="shareBars" class="share-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-section" aria-labelledby="edu-heading">
+      <div class="section-head">
+        <p class="kicker">Student Guide</p>
+        <h2 id="edu-heading">How It Works, Applications &amp; Limitations</h2>
+      </div>
+      <div class="edu-grid">
+        <article class="edu-card">
+          <h3>How the AI Works</h3>
+          <p>
+            First, exact physics computes each appliance's energy using <code>E = P &times; t</code> (Watts &times; hours = Wh, divided by 1,000 for kWh).
+            Then, a <strong>3-Nearest Neighbors (k-NN)</strong> classifier compares your simulated room's daily kWh, active hours, and high-power share
+            against 12 labelled illustrative examples to classify efficiency and estimate realistic kWh savings.
+          </p>
+        </article>
+        <article class="edu-card">
+          <h3>Real-World Applications</h3>
+          <ul>
+            <li>Home &amp; school classroom electricity audits</li>
+            <li>Identifying power-hungry appliances (heaters, ACs)</li>
+            <li>Helping families estimate monthly utility bills</li>
+          </ul>
+        </article>
+        <article class="edu-card">
+          <h3>What It Can &amp; Cannot Do</h3>
+          <p><strong>Can:</strong> Compute accurate Wh/kWh totals, compare scenarios, and explain savings from labelled examples.</p>
+          <p><strong>Cannot:</strong> Read real smart meters, detect voltage fluctuations, account for inverter variable duty cycles, or switch appliances off automatically.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../index.html">&larr; Back to Class IX AI Projects</a>
+      <span>Simulated educational model • No real hardware connected</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

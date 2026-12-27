@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 • Waste Segregation — Class IX AI Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to classifier</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="back-link" href="../index.html">&larr; All Projects</a>
+      <span class="masthead-title">03 • Waste Segregation</span>
+      <button type="button" class="pill-toggle" id="motionToggle" aria-pressed="false">Pause motion</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="eyebrow">
+        <span class="beacon" aria-hidden="true"></span>
+        Simulated Feature Classifier • k-NN (k = 3) in 5D Feature Space
+      </div>
+      <h1>EcoSort Waste Segregation Lab</h1>
+      <p class="lead">
+        Explore how a <strong>3-Nearest Neighbors</strong> classifier separates waste into
+        <strong>Wet Organic</strong>, <strong>Dry Recyclable</strong>, <strong>E-Waste / Hazardous</strong>, and
+        <strong>Non-Recyclable</strong> bins using 5 simulated physical features—without claiming camera recognition.
+      </p>
+      <div class="sim-banner" role="note">
+        <strong>No Camera or Hardware Sensors:</strong> You adjust simulated physical feature sliders
+        (or pick an illustrative item preset) to see how feature-based AI classifies waste.
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace-grid" aria-label="Waste feature classifier">
+      <!-- Left: Feature Controls -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>1. Simulated Item Features</h2>
+          <span class="status-pill">5 Numeric Features</span>
+        </div>
+
+        <p class="sub-label">Load an illustrative preset:</p>
+        <div class="preset-grid" role="group" aria-label="Waste item presets">
+          <button type="button" class="chip-btn" data-preset="banana">Banana Peel</button>
+          <button type="button" class="chip-btn" data-preset="bottle">Plastic Bottle</button>
+          <button type="button" class="chip-btn" data-preset="battery">Old Battery</button>
+          <button type="button" class="chip-btn" data-preset="wrapper">Chip Wrapper</button>
+        </div>
+
+        <div id="sliderList" class="slider-list"></div>
+      </div>
+
+      <!-- Right: Classification, Bins & 2D Feature Map -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>2. AI Bin Prediction (Simulated)</h2>
+          <span class="status-pill" id="predConf" aria-live="polite">3-NN Vote</span>
+        </div>
+
+        <div class="bins-row" aria-live="polite">
+          <div class="bin-card" data-bin="Wet Organic">
+            <span class="bin-dot dot-wet"></span>
+            <strong>Wet Organic</strong>
+            <span>Compost</span>
+          </div>
+          <div class="bin-card" data-bin="Dry Recyclable">
+            <span class="bin-dot dot-dry"></span>
+            <strong>Dry Recyclable</strong>
+            <span>Paper/Plastic/Metal</span>
+          </div>
+          <div class="bin-card" data-bin="E-Waste / Hazardous">
+            <span class="bin-dot dot-ewaste"></span>
+            <strong>E-Waste</strong>
+            <span>Safe Collection</span>
+          </div>
+          <div class="bin-card" data-bin="Non-Recyclable">
+            <span class="bin-dot dot-reject"></span>
+            <strong>Non-Recyclable</strong>
+            <span>Landfill Reject</span>
+          </div>
+        </div>
+
+        <div class="explain-box" id="explainBox" aria-live="polite"></div>
+
+        <div class="map-card">
+          <div class="map-head">
+            <h3>2D Feature Projection (Moisture vs. Biodegradability)</h3>
+            <span class="map-note">Dashed lines connect to 3 nearest labelled examples</span>
+          </div>
+          <svg id="featureMap" viewBox="0 0 360 220" width="100%" height="220" role="img" aria-label="2D feature space scatter plot"></svg>
+        </div>
+
+        <div class="neighbors-card">
+          <h3>3 Nearest Labelled Examples</h3>
+          <ul id="neighborList" class="neighbor-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-section" aria-labelledby="edu-heading">
+      <div class="section-head">
+        <p class="kicker">Student Guide</p>
+        <h2 id="edu-heading">How It Works, Applications &amp; Limitations</h2>
+      </div>
+      <div class="edu-grid">
+        <article class="edu-card">
+          <h3>How the AI Works</h3>
+          <p>
+            Each waste item is represented as 5 numbers between 0 and 100 (Moisture, Metallic Cue, Rigidity,
+            Biodegradability, and Recyclability). The <strong>k-NN (k = 3)</strong> algorithm measures
+            Euclidean distance to 16 labelled items and lets the 3 closest neighbors vote on the bin.
+          </p>
+        </article>
+        <article class="edu-card">
+          <h3>Real-World Applications</h3>
+          <ul>
+            <li>Smart school &amp; campus recycling education stations</li>
+            <li>Conveyor-belt sensor fusion (moisture + metal + weight)</li>
+            <li>Reducing contamination in municipal compost streams</li>
+          </ul>
+        </article>
+        <article class="edu-card">
+          <h3>What It Can &amp; Cannot Do</h3>
+          <p><strong>Can:</strong> Classify items from structured feature values, visualize nearest neighbors, and explain why an item fits a bin.</p>
+          <p><strong>Cannot:</strong> Use a webcam/camera to recognize photos, detect hidden toxic chemicals, or physically actuate sorting flaps.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../index.html">&larr; Back to Class IX AI Projects</a>
+      <span>Simulated feature-space classifier • No camera recognition claimed</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

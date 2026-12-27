@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class IX AI Coding Projects — Compare &amp; Choose</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Class IX AI Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#compare">Compare</a>
+        <a href="#guide">How to Choose</a>
+      </nav>
+      <div class="masthead-actions">
+        <button type="button" class="pill-toggle" id="motionToggle" aria-pressed="false">
+          Pause motion
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="beacon" aria-hidden="true"></span>
+            100% Local &amp; Simulated • Plain HTML / CSS / JS
+          </div>
+          <h1>Four explainable AI projects, built to compare.</h1>
+          <p class="hero-sub">
+            Explore four interactive Class IX Artificial Intelligence coding projects.
+            Each one runs locally on <code>localhost</code> with zero accounts or API keys, uses a
+            transparent learning method on labelled examples, and clearly explains what it can and cannot do.
+          </p>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-dark">Explore the 4 Projects</a>
+            <a href="#compare" class="btn btn-outline">Compare Side-by-Side</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="bezel-frame">
+            <div class="bezel-top">
+              <span class="bezel-cam"></span>
+              <span class="bezel-title">Local AI Sandbox</span>
+              <span class="bezel-tag">Simulated</span>
+            </div>
+            <div class="bezel-screen">
+              <svg class="route-svg" viewBox="0 0 360 210" width="100%" height="100%">
+                <path class="route-base" d="M36 165 C105 165, 115 48, 185 48 C255 48, 260 140, 324 140" fill="none" stroke="#e4e5e8" stroke-width="3"/>
+                <path class="route-trace" d="M36 165 C105 165, 115 48, 185 48 C255 48, 260 140, 324 140" fill="none" stroke="#f66b11" stroke-width="3" stroke-dasharray="8 7"/>
+                <g transform="translate(36,165)">
+                  <circle r="10" fill="#fff8f2" stroke="#f66b11" stroke-width="2.5"/>
+                  <text y="26" text-anchor="middle" font-size="11" fill="#51535a" font-weight="600">01 Energy</text>
+                </g>
+                <g transform="translate(135,90)">
+                  <circle r="10" fill="#eef4ff" stroke="#245cd2" stroke-width="2.5"/>
+                  <text y="26" text-anchor="middle" font-size="11" fill="#51535a" font-weight="600">02 Chatbot</text>
+                </g>
+                <g transform="translate(225,88)">
+                  <circle r="10" fill="#ecfdf5" stroke="#0e9e81" stroke-width="2.5"/>
+                  <text y="26" text-anchor="middle" font-size="11" fill="#51535a" font-weight="600">03 Waste</text>
+                </g>
+                <g transform="translate(324,140)">
+                  <circle r="10" fill="#f5f3ff" stroke="#633bca" stroke-width="2.5"/>
+                  <text y="26" text-anchor="middle" font-size="11" fill="#51535a" font-weight="600">04 Traffic</text>
+                </g>
+              </svg>
+              <div class="bezel-metrics">
+                <div><span>Dependencies</span><strong>0 External</strong></div>
+                <div><span>AI Transparency</span><strong>100% Explainable</strong></div>
+                <div><span>Data Mode</span><strong>Simulated</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container notice-wrap">
+      <div class="notice-banner" role="note">
+        <strong>Simulated Educational Environment:</strong> All sensor inputs, appliance wattages,
+        waste feature sliders, and traffic queues are simulated locally in your browser.
+        Nothing connects to real hardware, cameras, or production control systems.
+      </div>
+    </section>
+
+    <section id="projects" class="container section-block" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <p class="section-kicker">Project Catalog</p>
+        <h2 id="projects-heading">Pick a project to test interactively.</h2>
+        <p class="section-sub">Each project has its own folder, distinct visual theme, labelled training examples, and student-friendly documentation.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="project-card accent-energy">
+          <div class="card-meta">
+            <span class="card-num">01</span>
+            <span class="method-pill">k-NN + Linear Savings</span>
+          </div>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+              <rect width="40" height="40" rx="11" fill="#fff4eb"/>
+              <path d="M22 9L13 22h7l-2 9 9-13h-7l2-9z" fill="#be500d"/>
+            </svg>
+          </div>
+          <h3>Smart Energy Management</h3>
+          <p>Calculates <code>E = P × t</code> in Wh and kWh, classifies simulated room usage via 3-Nearest Neighbors, and explains potential savings.</p>
+          <ul class="card-list">
+            <li>Exact power &times; time physics math</li>
+            <li>12 labelled simulated room profiles</li>
+            <li>Explainable kWh &amp; cost savings</li>
+          </ul>
+          <a class="card-link" href="01-smart-energy-management/index.html">
+            Launch Energy Lab <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="project-card accent-chatbot">
+          <div class="card-meta">
+            <span class="card-num">02</span>
+            <span class="method-pill">TF-IDF Cosine Matcher</span>
+          </div>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+              <rect width="40" height="40" rx="11" fill="#eef4ff"/>
+              <rect x="9" y="11" width="22" height="15" rx="5" stroke="#245cd2" stroke-width="2.2"/>
+              <path d="M14 26l-3 5v-5" fill="#245cd2"/>
+            </svg>
+          </div>
+          <h3>AI-Powered Chatbot</h3>
+          <p>A local StudyBuddy using Bag-of-Words TF-IDF cosine similarity over labelled student Q&amp;A intents, with an honest low-confidence fallback.</p>
+          <ul class="card-list">
+            <li>Live token-weight &amp; score inspector</li>
+            <li>Add new labelled examples in-app</li>
+            <li>Honest "I don't know" boundary</li>
+          </ul>
+          <a class="card-link" href="02-ai-powered-chatbot/index.html">
+            Launch Chatbot Studio <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="project-card accent-waste">
+          <div class="card-meta">
+            <span class="card-num">03</span>
+            <span class="method-pill">k-NN Feature Classifier</span>
+          </div>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+              <rect width="40" height="40" rx="11" fill="#ecfdf5"/>
+              <path d="M13 15h14l-1.5 15h-11L13 15z" stroke="#0e9e81" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M11 15h18M17 11.5h6" stroke="#0e9e81" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Waste Segregation</h3>
+          <p>Explores Wet, Dry Recyclable, E-Waste, and Non-Recyclable sorting through 5 simulated physical features—without claiming camera vision.</p>
+          <ul class="card-list">
+            <li>5 simulated physical feature sliders</li>
+            <li>16 labelled illustrative waste items</li>
+            <li>Interactive 2D feature-space map</li>
+          </ul>
+          <a class="card-link" href="03-waste-segregation/index.html">
+            Launch EcoSort Lab <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="project-card accent-traffic">
+          <div class="card-meta">
+            <span class="card-num">04</span>
+            <span class="method-pill">Priority Score + k-NN</span>
+          </div>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+              <rect width="40" height="40" rx="11" fill="#f5f3ff"/>
+              <rect x="15" y="7" width="10" height="26" rx="4" stroke="#633bca" stroke-width="2.2"/>
+              <circle cx="20" cy="13" r="2.2" fill="#ef4444"/>
+              <circle cx="20" cy="20" r="2.2" fill="#f59e0b"/>
+              <circle cx="20" cy="27" r="2.2" fill="#0e9e81"/>
+            </svg>
+          </div>
+          <h3>Intelligent Traffic Management</h3>
+          <p>Simulates 4-way lane queues and explains a suggested green-signal split using a transparent priority model—without controlling real signals.</p>
+          <ul class="card-list">
+            <li>Animated N/S/E/W queue simulation</li>
+            <li>12 labelled traffic snapshot examples</li>
+            <li>Step-by-step signal allocation math</li>
+          </ul>
+          <a class="card-link" href="04-intelligent-traffic-management/index.html">
+            Launch FlowGrid Sim <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="compare" class="container section-block" aria-labelledby="compare-heading">
+      <div class="section-head">
+        <p class="section-kicker">Comparison Matrix</p>
+        <h2 id="compare-heading">Compare all four before choosing.</h2>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Local AI Method</th>
+              <th>Core Math / Concept</th>
+              <th>Great For</th>
+              <th>Honest Limitation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01. Smart Energy</strong></td>
+              <td>3-Nearest Neighbors + Linear Savings</td>
+              <td><code>E = P &times; t</code> (Wh / kWh)</td>
+              <td>Physics &amp; sustainability</td>
+              <td>Simulated wattages, not live smart meters</td>
+            </tr>
+            <tr>
+              <td><strong>02. AI Chatbot</strong></td>
+              <td>TF-IDF + Cosine Similarity</td>
+              <td>Term weights &amp; dot product</td>
+              <td>Language &amp; logic</td>
+              <td>Fixed trained intents; not a generative LLM</td>
+            </tr>
+            <tr>
+              <td><strong>03. Waste Segregation</strong></td>
+              <td>3-Nearest Neighbors (5D)</td>
+              <td>Normalized Euclidean distance</td>
+              <td>Environment &amp; classification</td>
+              <td>Simulated feature sliders, not camera vision</td>
+            </tr>
+            <tr>
+              <td><strong>04. Traffic Management</strong></td>
+              <td>Weighted Priority + k-NN Match</td>
+              <td>Proportional green-time split</td>
+              <td>Simulations &amp; city systems</td>
+              <td>Simulated queues only; no real signal control</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="guide" class="container section-block">
+      <div class="principles-grid">
+        <div class="principle-card">
+          <h3>Transparent AI</h3>
+          <p>Every project shows the exact labelled examples and math behind its prediction—no black boxes.</p>
+        </div>
+        <div class="principle-card">
+          <h3>Zero Setup</h3>
+          <p>Open any folder or run <code>python3 -m http.server 8090</code>. Works offline with no accounts or keys.</p>
+        </div>
+        <div class="principle-card">
+          <h3>Honest Boundaries</h3>
+          <p>Each app clearly separates simulated inputs from real-world sensors and lists its limitations.</p>
+        </div>
+        <div class="principle-card">
+          <h3>Accessible Design</h3>
+          <p>Built with keyboard navigation, screen-reader live regions, and reduced-motion support.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Class IX AI Coding Projects — Local Educational Showcase</span>
+      <span>All inputs &amp; predictions are simulated</span>
+    </div>
+  </footer>
+
+  <script>
+    const motionToggle = document.getElementById('motionToggle');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      document.body.classList.add('paused');
+      motionToggle.setAttribute('aria-pressed', 'true');
+      motionToggle.textContent = 'Resume motion';
+    }
+    motionToggle.addEventListener('click', () => {
+      const paused = document.body.classList.toggle('paused');
+      motionToggle.setAttribute('aria-pressed', String(paused));
+      motionToggle.textContent = paused ? 'Resume motion' : 'Pause motion';
+    });
+  </script>
+</body>
+</html>
